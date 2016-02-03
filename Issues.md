@@ -1,0 +1,38 @@
+# Creating a ticket (Simple)
+
+Creates a new ticket and assigns it to the specified project (in the below example this is DEMO).
+
+```php
+$case_id = Issue::getInstance()->simpleCreateTicket(
+    'DEMO',
+    'A test ticket',
+    'There is an issue here - please fix it',
+    'Bug',
+    array(
+        'originalEstimate' => '1d 2h 25m'
+        'remainingEstimate' => ''
+    )
+);
+```
+
+This can also take optional parameters for setting the type of ticket, time tracking, and any other additional options in an array.
+
+
+# Creating a ticket
+
+This is a more versatile version of the function for creating a ticket in Jira. It will only take an array as it's parameter and expects you to pass in everything required.
+
+```php
+$case_id = Issue::getInstance()->createTicket(array('fields' => array(
+    'project' => array(
+        'key' => 'DEMO'
+    ),
+    'summary' => 'A test ticket',
+    'description' => 'There is an issue here - please fix it',
+    'issuetype' => array(
+        'name' => 'Bug'
+    )
+)));
+```
+
+As with the `simpleCreateTicket` function this will return the ID of the ticket that has been created.
