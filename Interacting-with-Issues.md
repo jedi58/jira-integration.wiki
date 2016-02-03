@@ -1,6 +1,8 @@
 1. [Creating a ticket (Simple)](#createSimple)
 2. [Creating a ticket](#create)
 3. [Updating a ticket](#update)
+4. [Deleting a ticket](#deleteTicket)
+5. [Retrieving a specific ticket](#getTicket)
 
 <a name="createSimple"></a>
 # Creating a ticket (Simple)
@@ -51,4 +53,17 @@ This is a more versatile way of updating a ticket's properties - all changes mus
 $case_id = Issue::getInstance()->updateTicket('DEMO-1234', array('fields' => array(
     'summary' => 'This is the new description of the ticket'
 )));
+```
+
+
+<a name="deleteTicket"></a>
+### Deleting a ticket
+If a ticket has sub-tasks then it will be necessary to pass `true` into this function also in order to confirm that they should be removed.
+
+
+<a name="getTicket"></a>
+### Retrieving a specific ticket
+This will return an `StdClass` object containing the ticket and all it's properties.
+```php
+$ticket = Issue::getInstance()->getTicket('DEMO-123');
 ```
