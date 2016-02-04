@@ -1,4 +1,4 @@
-JiraIntegration for PHP
+# JiraIntegration for PHP
 
 A PHP component for interacting with the Atlassian Jira API, issue and project tracking software used by Agile teams.
 
